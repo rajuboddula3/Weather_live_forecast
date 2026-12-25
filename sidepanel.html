@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>Live Weather Agent</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <form id="search">
+    <input id="city" placeholder="Search for a city" aria-label="City" autocomplete="off" required>
+    <button>Search</button>
+    <button type="button" id="settingsBtn" aria-label="Settings" title="Settings">⚙</button>
+  </form>
+  <div id="suggestions" class="card" hidden></div>
+
+  <form id="settings" class="card" hidden>
+    <label>Claude API key
+      <input id="apiKey" type="password" placeholder="sk-ant-…" autocomplete="off">
+    </label>
+    <label>Model
+      <select id="model">
+        <option value="claude-opus-5-6">Claude Opus 5.6 (most capable)</option>
+        <option value="claude-haiku-5-5">Claude Haiku 5.5 (cheapest)</option>
+      </select>
+    </label>
+    <button>Save</button>
+    <small>The key is stored unencrypted in this Chrome profile and sent only to api.anthropic.com. The forecast itself needs no key.</small>
+  </form>
+
+  <p id="status" role="status"></p>
+
+  <main id="weather" hidden>
+    <header>
+      <h1 id="place"></h1>
+      <div id="temp"></div>
+      <div id="condition"></div>
+      <div id="highLow"></div>
+    </header>
+    <section class="card"><h2>Next 24 hours</h2><div id="hourly" tabindex="0" aria-label="Hourly forecast"></div></section>
+    <section class="card"><h2>10-day forecast</h2><div id="daily"></div></section>
+    <section id="tiles"></section>
+  </main>
+
+  <section class="card" id="agent">
+    <h2>Ask the weather agent: pick a question or type your own</h2>
+    <div id="examples">
+      <button type="button">When is the best time to run tomorrow?</button>
+      <button type="button">Is it safe to exercise outside right now?</button>
+      <button type="button">Do I need an umbrella in the next 24 hours?</button>
+      <button type="button">What should I wear today?</button>
+      <button type="button">Which day this week is best for a 3-hour picnic?</button>
+      <button type="button">When can I dry clothes outside tomorrow?</button>
+      <button type="button">Compare the weather here with London and Tokyo</button>
+      <button type="button">When is sunset, and will the sky be clear?</button>
+    </div>
+    <div id="chat" aria-live="polite"></div>
+    <form id="ask">
+      <input id="question" placeholder="Type your own question, any city" aria-label="Question" autocomplete="off" required>
+      <button id="askBtn">Ask</button>
+    </form>
+    <div id="logs"><span id="logText"></span><button type="button" id="logBtn"></button></div>
+  </section>
+
+  <footer>Weather data by <a href="https://open-meteo.com/" target="_blank">Open-Meteo.com</a></footer>
+  <script type="module" src="sidepanel.js"></script>
+</body>
+</html>

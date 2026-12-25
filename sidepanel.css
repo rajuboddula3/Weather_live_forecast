@@ -1,0 +1,64 @@
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0; padding: 12px; min-height: 100vh; color: #fff;
+  font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: linear-gradient(#1f63a8, #3a7ab5) fixed;
+}
+body.cloudy { background: linear-gradient(#465a6e, #62778b) fixed; }
+body.rain   { background: linear-gradient(#2c3b4d, #4a6075) fixed; }
+body.night  { background: linear-gradient(#0b1230, #2a3560) fixed; }
+
+input, select, button { font: inherit; color: inherit; border: 0; border-radius: 10px; padding: 8px 12px; background: #0003; }
+input, select { width: 100%; min-width: 0; }
+input::placeholder { color: #ffffffb8; }
+option { color: #111; }
+button { cursor: pointer; background: #ffffff2e; white-space: nowrap; }
+button:hover { background: #ffffff45; }
+button:disabled { opacity: .5; cursor: default; }
+:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
+a { color: inherit; }
+
+#search, #ask { display: flex; gap: 8px; }
+.card { background: #0000002e; border-radius: 16px; padding: 12px; margin: 10px 0; }
+h2 { margin: 0 0 8px; font-size: 12px; font-weight: 600; opacity: .85; }
+#suggestions { display: grid; gap: 4px; padding: 6px; }
+#suggestions button { text-align: left; white-space: normal; background: none; }
+#suggestions button:hover, #suggestions button:focus-visible { background: #ffffff2e; }
+#settings { display: grid; gap: 10px; }
+#settings label { display: grid; gap: 4px; }
+#status { margin: 8px 0 0; text-align: center; font-size: 12px; }
+
+header { text-align: center; padding: 14px 0 10px; }
+h1 { margin: 0; font-size: 26px; font-weight: 500; }
+#temp { font-size: 76px; font-weight: 200; line-height: 1.1; padding-left: 24px; }
+#condition { font-size: 17px; }
+
+#hourly { display: flex; gap: 18px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin; scrollbar-color: #fff6 transparent; }
+.hour { display: grid; justify-items: center; flex: none; }
+.icon { font-size: 20px; }
+.rain-chance { font-size: 11px; font-weight: 600; color: #a9e1ff; min-height: 16px; }
+
+.day { display: grid; grid-template-columns: 44px 28px 36px 32px 1fr 32px; align-items: center; gap: 6px; padding: 5px 0; border-top: 1px solid #ffffff26; }
+.day:first-child { border-top: 0; }
+.low { opacity: .8; text-align: right; }
+.bar { position: relative; height: 5px; border-radius: 3px; background: #0004; }
+.bar i { position: absolute; inset-block: 0; min-width: 5px; border-radius: 3px; background: linear-gradient(90deg, #7fd4e8, #f6cf52); }
+
+#tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tile { margin: 0; }
+.tile b { display: block; font-size: 24px; font-weight: 400; }
+
+#examples { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+#examples button { font-size: 12px; padding: 5px 10px; white-space: normal; text-align: left; }
+.question { margin: 14px 0 8px; font-weight: 600; }
+.step { padding: 7px 10px; margin: 5px 0; border-radius: 10px; background: #0003; font-size: 12px; overflow-wrap: anywhere; }
+.step.query { background: none; padding: 8px 0 0; font-weight: 600; }
+.step.thinking { font-style: italic; white-space: pre-wrap; }
+.step.error { background: #8f1d1d; }
+.step summary { cursor: pointer; }
+.step pre { margin: 6px 0 0; max-height: 220px; overflow: auto; white-space: pre-wrap; font-size: 11px; }
+.answer { overflow-wrap: anywhere; margin: 10px 0 14px; padding: 12px; border-radius: 12px; background: #fff; color: #16283a; white-space: pre-wrap; }
+#logs { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; font-size: 12px; }
+#logs button { font-size: 12px; padding: 5px 10px; }
+footer { text-align: center; font-size: 11px; opacity: .85; }

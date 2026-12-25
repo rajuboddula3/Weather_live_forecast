@@ -1,0 +1,27 @@
+# Secrets: never commit API keys or the extension's private signing key
+.env
+.env.*
+!.env.example
+*.pem
+
+# Temporary file Chrome creates while writing LLM logs.md (the log itself is committed)
+*.crswap
+
+# Packaged extension builds
+*.crx
+*.zip
+
+# Node (no dependencies today, ignored in case some are added)
+node_modules/
+npm-debug.log*
+coverage/
+
+# Personal Claude Code settings
+.claude/settings.local.json
+CLAUDE.local.md
+
+# macOS and editors
+.DS_Store
+.vscode/
+.idea/
+*.swp
